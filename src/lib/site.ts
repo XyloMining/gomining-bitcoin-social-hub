@@ -24,6 +24,20 @@ export const referrals = [
     url: "https://www.kryptex.com/?ref=0f4912d2",
   },
   {
+    name: "Unmineable",
+    tag: "Mining",
+    blurb: "Point your own GPU at Unmineable and get paid for the hashing. The app I use for my GPU mining.",
+    code: "U-99NZ4B",
+    url: "https://unmineable.com/?ref=U-99NZ4B",
+  },
+  {
+    name: "Power Mining",
+    tag: "Hashrate rental",
+    blurb: "Rent Bitcoin hashrate for 24 hours, mined solo to your own address. A long shot: their own terms say no reward at all is the overwhelmingly likely outcome.",
+    code: "XYLO",
+    url: "https://hashrate.powermining.io/?ref=XYLO",
+  },
+  {
     name: "Coinbase",
     tag: "Exchange",
     blurb: "Buy, sell and store Bitcoin on a trusted exchange.",
