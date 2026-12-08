@@ -10,6 +10,8 @@ export default defineConfig({
   nitro: false,
   tanstackStart: {
     prerender: { enabled: true, crawlLinks: true },
+    // Unlisted page reached only from a video link: nothing links to it, so it is prerendered explicitly (and kept out of the sitemap).
+    pages: [{ path: "/honeygain-vs-gomining-vs-gpu-mining", sitemap: { exclude: true } }],
   },
   vite: {
     resolve: {

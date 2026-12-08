@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ArticlesRouteImport } from './routes/articles'
 import { Route as CalculatorRouteImport } from './routes/calculator'
+import { Route as HoneygainVsGominingVsGpuMiningRouteImport } from './routes/honeygain-vs-gomining-vs-gpu-mining'
 import { Route as ReferralsRouteImport } from './routes/referrals'
 import { Route as ResultsRouteImport } from './routes/results'
 import { Route as SocialsRouteImport } from './routes/socials'
@@ -46,6 +47,12 @@ const CalculatorRoute = CalculatorRouteImport.update({
   path: '/calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HoneygainVsGominingVsGpuMiningRoute =
+  HoneygainVsGominingVsGpuMiningRouteImport.update({
+    id: '/honeygain-vs-gomining-vs-gpu-mining',
+    path: '/honeygain-vs-gomining-vs-gpu-mining',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ReferralsRoute = ReferralsRouteImport.update({
   id: '/referrals',
   path: '/referrals',
@@ -112,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/articles': typeof ArticlesRoute
   '/calculator': typeof CalculatorRoute
+  '/honeygain-vs-gomining-vs-gpu-mining': typeof HoneygainVsGominingVsGpuMiningRoute
   '/referrals': typeof ReferralsRoute
   '/results': typeof ResultsRoute
   '/socials': typeof SocialsRouteWithChildren
@@ -130,6 +138,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/articles': typeof ArticlesRoute
   '/calculator': typeof CalculatorRoute
+  '/honeygain-vs-gomining-vs-gpu-mining': typeof HoneygainVsGominingVsGpuMiningRoute
   '/referrals': typeof ReferralsRoute
   '/results': typeof ResultsRoute
   '/stats': typeof StatsRoute
@@ -148,6 +157,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/articles': typeof ArticlesRoute
   '/calculator': typeof CalculatorRoute
+  '/honeygain-vs-gomining-vs-gpu-mining': typeof HoneygainVsGominingVsGpuMiningRoute
   '/referrals': typeof ReferralsRoute
   '/results': typeof ResultsRoute
   '/socials': typeof SocialsRouteWithChildren
@@ -168,6 +178,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/articles'
     | '/calculator'
+    | '/honeygain-vs-gomining-vs-gpu-mining'
     | '/referrals'
     | '/results'
     | '/socials'
@@ -186,6 +197,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/articles'
     | '/calculator'
+    | '/honeygain-vs-gomining-vs-gpu-mining'
     | '/referrals'
     | '/results'
     | '/stats'
@@ -203,6 +215,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/articles'
     | '/calculator'
+    | '/honeygain-vs-gomining-vs-gpu-mining'
     | '/referrals'
     | '/results'
     | '/socials'
@@ -222,6 +235,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ArticlesRoute: typeof ArticlesRoute
   CalculatorRoute: typeof CalculatorRoute
+  HoneygainVsGominingVsGpuMiningRoute: typeof HoneygainVsGominingVsGpuMiningRoute
   ReferralsRoute: typeof ReferralsRoute
   ResultsRoute: typeof ResultsRoute
   SocialsRoute: typeof SocialsRouteWithChildren
@@ -258,6 +272,13 @@ declare module '@tanstack/react-router' {
       path: '/calculator'
       fullPath: '/calculator'
       preLoaderRoute: typeof CalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/honeygain-vs-gomining-vs-gpu-mining': {
+      id: '/honeygain-vs-gomining-vs-gpu-mining'
+      path: '/honeygain-vs-gomining-vs-gpu-mining'
+      fullPath: '/honeygain-vs-gomining-vs-gpu-mining'
+      preLoaderRoute: typeof HoneygainVsGominingVsGpuMiningRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/referrals': {
@@ -373,6 +394,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ArticlesRoute: ArticlesRoute,
   CalculatorRoute: CalculatorRoute,
+  HoneygainVsGominingVsGpuMiningRoute: HoneygainVsGominingVsGpuMiningRoute,
   ReferralsRoute: ReferralsRoute,
   ResultsRoute: ResultsRoute,
   SocialsRoute: SocialsRouteWithChildren,

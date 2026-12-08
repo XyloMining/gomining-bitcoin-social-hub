@@ -31,6 +31,13 @@ export const referrals = [
     url: "https://unmineable.com/?ref=U-99NZ4B",
   },
   {
+    name: "Honeygain",
+    tag: "Passive income",
+    blurb: "Earns credits for sharing your spare internet bandwidth. The smallest, steadiest earner in my month-long test.",
+    code: "YESNO1942C",
+    url: "https://join.honeygain.com/YESNO1942C",
+  },
+  {
     name: "Power Mining",
     tag: "Hashrate rental",
     blurb: "Rent Bitcoin hashrate for 24 hours, mined solo to your own address. A long shot: their own terms say no reward at all is the overwhelmingly likely outcome.",
