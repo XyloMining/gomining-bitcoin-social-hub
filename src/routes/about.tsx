@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { Header, Footer, SectionTitle } from "@/components/SiteChrome";
 import { referrals, socials } from "@/lib/site";
+import { articlesQuery, orderArticles } from "@/lib/articles-query";
 
 const TITLE = "About Xylo Mining | Bitcoin mining in the open";
 const DESC =
@@ -39,7 +41,16 @@ const pages = [
   { to: "/referrals/", name: "Referrals", text: "The tools I use, with my referral codes." },
 ] as const;
 
+const exampleGuides = [
+  { slug: "how-to-calculate-bitcoin-mining-profitability", title: "How to Calculate Bitcoin Mining Profitability", text: "the costs most people leave out." },
+  { slug: "how-mining-maintenance-fees-work", title: "How Mining Maintenance Fees Work", text: "what a digital miner actually charges you." },
+  { slug: "understanding-hashrate-and-w-th", title: "Understanding Hashrate and W/TH", text: "why efficiency matters as much as power." },
+] as const;
+
 function About() {
+  const { data: articles } = useQuery(articlesQuery);
+  const { featured, rest } = orderArticles(articles);
+  const featuredArticles = [featured, ...rest].slice(0, 3);
   return (
     <div className="min-h-screen">
       <Header />
@@ -48,10 +59,10 @@ function About() {
 
         <section className="space-y-4 leading-relaxed">
           <p>
-            I'm Xylo, and I'm based in Australia. I run three earning setups side by side: a GoMining digital miner, which earns daily Bitcoin rewards; GPU mining on my own graphics cards through Unmineable; and Honeygain, which pays credits for sharing spare internet bandwidth.
+            I'm Xylo, an everyday Australian working out what crypto earning really looks like once the costs are counted. I run three setups side by side: a GoMining digital miner that earns daily Bitcoin rewards, GPU mining on my own graphics cards through Unmineable, and Honeygain, which pays credits for sharing spare internet bandwidth.
           </p>
           <p>
-            I document it as I go: the setup, the costs, what the numbers really look like, and what I get wrong. I make short videos for YouTube, TikTok and Instagram, post on X and Reddit, and write longer pieces on Medium.
+            I compare them using my own app exports and screenshots, and I say so plainly when a month was small or went backwards. I share it as short videos on YouTube, TikTok and Instagram, posts on X and Reddit, and longer write-ups on Medium. It is education and a record of my own experience, not advice to buy anything.
           </p>
         </section>
 
@@ -67,6 +78,54 @@ function About() {
                 <span className="text-muted-foreground"> – {p.text}</span>
               </li>
             ))}
+          </ul>
+        </section>
+
+        <section className="pt-10">
+          <h2 className="text-3xl">Examples of my work</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            A few places where you can check how I work: my own numbers, my reasoning and my sources.
+          </p>
+
+          <h3 className="mt-8 text-xl">Articles</h3>
+          <ul className="mt-3 space-y-3">
+            {featuredArticles.map((a) => (
+              <li key={a.url}>
+                <a href={a.url} target="_blank" rel="noreferrer" className="text-gold-deep underline-offset-4 hover:underline">{a.title}</a>
+                {a.subtitle && <span className="text-muted-foreground"> – {a.subtitle}</span>}
+              </li>
+            ))}
+            <li><Link to="/articles/" className="text-gold-deep underline-offset-4 hover:underline">All articles</Link></li>
+          </ul>
+
+          <h3 className="mt-8 text-xl">Guides, with sources</h3>
+          <ul className="mt-3 space-y-3">
+            {exampleGuides.map((g) => (
+              <li key={g.slug}>
+                <Link to="/guides/$slug/" params={{ slug: g.slug }} className="text-gold-deep underline-offset-4 hover:underline">{g.title}</Link>
+                <span className="text-muted-foreground"> – {g.text}</span>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-8 text-xl">My numbers</h3>
+          <ul className="mt-3 space-y-3">
+            <li>
+              <Link to="/results/" className="text-gold-deep underline-offset-4 hover:underline">My GoMining results</Link>
+              <span className="text-muted-foreground"> – charted from my own exports, including the weak weeks.</span>
+            </li>
+            <li>
+              <Link to="/calculator/" className="text-gold-deep underline-offset-4 hover:underline">Mining calculator</Link>
+              <span className="text-muted-foreground"> – the same maths I use, so you can test your own numbers.</span>
+            </li>
+            <li>
+              <Link to="/stats/" className="text-gold-deep underline-offset-4 hover:underline">Channel stats</Link>
+              <span className="text-muted-foreground"> – what my videos and posts have actually reached, updated automatically.</span>
+            </li>
+            <li>
+              <Link to="/socials/" className="text-gold-deep underline-offset-4 hover:underline">Latest videos and posts</Link>
+              <span className="text-muted-foreground"> – including my month-long Honeygain vs GoMining vs GPU mining comparison.</span>
+            </li>
           </ul>
         </section>
 
