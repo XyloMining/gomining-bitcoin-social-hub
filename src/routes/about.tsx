@@ -4,7 +4,7 @@ import { referrals, socials } from "@/lib/site";
 
 const TITLE = "About Xylo Mining | Bitcoin mining in the open";
 const DESC =
-  "Xylo documents his own Bitcoin mining (GoMining and Kryptex) from Australia. See what this site is for: guides, a calculator, real results and live stats.";
+  "Xylo documents his own earning setups from Australia: a GoMining digital miner, GPU mining with Unmineable and Honeygain. See what this site is for: guides, a calculator, real results and live stats.";
 const URL = "https://xylomining.github.io/about/";
 
 export const Route = createFileRoute("/about")({
@@ -48,7 +48,7 @@ function About() {
 
         <section className="space-y-4 leading-relaxed">
           <p>
-            I'm Xylo, and I'm based in Australia. I mine Bitcoin in two ways: through GoMining, where I own digital hashrate that earns daily Bitcoin rewards, and with my own GPU through Kryptex.
+            I'm Xylo, and I'm based in Australia. I run three earning setups side by side: a GoMining digital miner, which earns daily Bitcoin rewards; GPU mining on my own graphics cards through Unmineable; and Honeygain, which pays credits for sharing spare internet bandwidth.
           </p>
           <p>
             I document it as I go: the setup, the costs, what the numbers really look like, and what I get wrong. I make short videos for YouTube, TikTok and Instagram, post on X and Reddit, and write longer pieces on Medium.
