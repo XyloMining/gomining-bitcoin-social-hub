@@ -6,6 +6,8 @@ export type Article = {
   thumbnail?: string;
   date: string;
   subtitle?: string;
+  /** Set for pieces published on this site (not Medium). */
+  internal?: boolean;
 };
 
 /** The article shown first, as the recommended read. */
@@ -14,6 +16,14 @@ export const FEATURED_URL =
 
 /** Used until /articles.json (refreshed from the Medium feed) is available. */
 export const seedArticles: Article[] = [
+  {
+    title: "Honeygain vs GoMining vs GPU Mining: What Each Actually Earned Me",
+    subtitle: "My own app exports, side by side, with the costs counted. Not typical results, and yours can be lower.",
+    url: "https://xylomining.github.io/honeygain-vs-gomining-vs-gpu-mining/",
+    thumbnail: "/writeup-honeygain-gomining-gpu.jpg",
+    date: "2026-12-10T00:00:00.000Z",
+    internal: true,
+  },
   {
     title: "My GoMining Results: 14 Miners, $145 AUD Last Month, and What I’d Do Differently",
     subtitle: "An honest review from an everyday Australian investor",

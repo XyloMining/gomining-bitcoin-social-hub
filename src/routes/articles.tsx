@@ -44,16 +44,16 @@ function Featured({ a }: { a: Article }) {
 
 function ArticleCard({ a }: { a: Article }) {
   return (
-    <a href={a.url} target="_blank" rel="noreferrer" className="group flex flex-col border border-border bg-card transition hover:border-gold">
+    <a href={a.url} {...(a.internal ? {} : { target: "_blank", rel: "noreferrer" })} className="group flex flex-col border border-border bg-card transition hover:border-gold">
       {a.thumbnail && (
         <div className="aspect-video overflow-hidden bg-muted">
           <img src={a.thumbnail} alt={a.title} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
-        <p className="eyebrow">Medium · {fmtDate(a.date)}</p>
+        <p className="eyebrow">{a.internal ? "Xylo Mining" : "Medium"} · {fmtDate(a.date)}</p>
         <h3 className="mt-2 line-clamp-3 text-xl leading-snug">{a.title}</h3>
-        <span className="mt-auto pt-4 text-xs uppercase tracking-[0.2em] text-gold-deep">Read on Medium →</span>
+        <span className="mt-auto pt-4 text-xs uppercase tracking-[0.2em] text-gold-deep">{a.internal ? "Read the write-up →" : "Read on Medium →"}</span>
       </div>
     </a>
   );
