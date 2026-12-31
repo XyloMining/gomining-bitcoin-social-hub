@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { data } = useSuspenseQuery(postsQuery);
+  const { data, isFetching: postsFetching } = useSuspenseQuery(postsQuery);
   const posts = mergePosts(data);
   const gm = referrals[0]!;
   const quickstart = getGuide("gomining-quickstart");
@@ -44,8 +44,8 @@ function Index() {
             Honest GoMining results, Bitcoin strategy and every link I use, in one place.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href={gm.url} target="_blank" rel="noreferrer" className="bg-primary px-7 py-4 text-xs uppercase tracking-[0.2em] text-primary-foreground hover:bg-gold-deep">
-              Start on GoMining
+            <a href="/results" className="bg-primary px-7 py-4 text-xs uppercase tracking-[0.2em] text-primary-foreground hover:bg-gold-deep">
+              See my real results
             </a>
             <Link to="/socials" className="border border-foreground px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background">
               Latest posts
@@ -54,9 +54,9 @@ function Index() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-6xl px-5">
+      <main className="mx-auto flex max-w-6xl flex-col px-5"><section className="order-1 pt-24" aria-labelledby="proof-title"><SectionTitle eyebrow="Proof first" title="My real GoMining results" /><div className="border border-border bg-card p-6 sm:p-10"><p id="proof-title" className="text-lg leading-relaxed">16 BTC miners plus 1 TF AI miner: 120.76 TH at 14.91 W/TH, with a 16.1% discount. Rewards were $2.911 yesterday, $31.155 this month, $1,017.038 this year and $1,084.365 all time, with $43.58 in the wallet as of 30 December 2026. December was rough too: electricity about $1.814 a day, service about $0.902 a day, and my big miner earned $0.00 from 5 to 24 December.</p><div className="mt-8 flex flex-wrap gap-3"><Link to="/results" className="bg-primary px-7 py-4 text-xs uppercase tracking-[0.2em] text-primary-foreground hover:bg-gold-deep">See the daily results</Link><Link to="/guides/$slug" params={{ slug: "efficiency-upgrade-maths" }} className="border border-foreground px-7 py-4 text-xs uppercase tracking-[0.2em] hover:bg-foreground hover:text-background">Efficiency upgrade maths</Link></div></div></section>
         {quickstart && (
-          <section className="pt-24" aria-labelledby="quickstart-title">
+          <section className="order-4 pt-24" aria-labelledby="quickstart-title">
             <SectionTitle eyebrow="New to GoMining? Start here" title={quickstart.title} />
             <div className="grid gap-8 border border-border bg-card p-6 sm:p-10 lg:grid-cols-[1.4fr_1fr]">
               <div>
@@ -82,12 +82,12 @@ function Index() {
           </section>
         )}
 
-        <section className="pt-24">
+        <section className="order-2 pt-24">
           <SectionTitle eyebrow="Find me" title="Everywhere I post" />
           <SocialGrid />
         </section>
 
-        <section className="pt-24">
+        <section className="order-2 pt-24">
           <div className="flex items-end justify-between">
             <SectionTitle eyebrow="Auto-updated" title="Latest posts" />
             <Link to="/socials" className="mb-10 text-xs uppercase tracking-[0.2em] text-gold-deep">All →</Link>
@@ -101,7 +101,7 @@ function Index() {
           )}
         </section>
 
-        <section className="pt-24">
+        <section className="order-2 pt-24">
           <SectionTitle eyebrow="Support the channel" title="Referral codes" />
           <div className="grid gap-6 sm:grid-cols-2">
             {referrals.map((r) => <ReferralCard key={r.name} r={r} />)}
