@@ -107,7 +107,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        {/* Google AdSense auto ads */}
+        {/* GoatCounter analytics */}        <script data-goatcounter="https://xylomining.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>        {/* Google AdSense auto ads */}
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3804011887904186" crossOrigin="anonymous" />
         <script
           dangerouslySetInnerHTML={{
@@ -123,7 +123,7 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-function RootComponent() {
+/* GoatCounter outbound-click events, labelled by destination (e.g. click-gomining-referral, click-youtube, click-x). Delegated so it covers every link/button, including SPA-rendered ones; add data-track="label" to a key button to label it explicitly. No-ops if count.js is blocked. */ function trackOutboundClicks() { const onClick = (event: MouseEvent) => { const el = (event.target as Element | null)?.closest?.("a[href], [data-track]") as HTMLElement | null; if (!el) return; let label = el.dataset.track ?? ""; if (!label) { const anchor = el as HTMLAnchorElement; let url: URL; try { url = new URL(anchor.href); } catch { return; } if (url.origin === window.location.origin) return; const host = url.hostname.startsWith("www.") ? url.hostname.slice(4) : url.hostname; label = host.endsWith("gomining.com") ? "gomining-referral" : host.includes("youtube") || host === "youtu.be" ? "youtube" : host === "x.com" || host === "twitter.com" ? "x" : host.split(".").slice(0, -1).join("-") || host; } const gc = (window as unknown as { goatcounter?: { count?: (opts: { path: string; title?: string; event: boolean }) => void } }).goatcounter; try { gc?.count?.({ path: `click-${label}`, title: el.textContent?.trim().slice(0, 80) || label, event: true }); } catch { /* analytics must never break navigation */ } }; document.addEventListener("click", onClick, true); return () => document.removeEventListener("click", onClick, true); } function RootComponent() { useEffect(trackOutboundClicks, []);
   const { queryClient } = Route.useRouteContext();
 
   return (
