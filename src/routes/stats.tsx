@@ -122,8 +122,7 @@ function Stats() {
         <SectionTitle
           eyebrow="Channel stats"
           title="Views, likes and followers"
-          intro="Every number the platforms show publicly, in one place. No inflated claims: if a platform does not publish a total, it says n/a." /><div className="mt-6 border border-border bg-card p-5 text-sm leading-6 text-muted-foreground">Views, likes and followers across YouTube (@xylomining), TikTok, Instagram, Reddit and X (@Xylo_Mining), updated from each platform's public numbers. Behind the channels are 16 BTC miners plus 1 TF AI miner: 120.76 TH at 14.91 W/TH, with rewards of $1,017.038 this year and $1,084.365 all time as of 30 December 2026.</div><span hidden data-intro-end="
-        />
+          intro="Every number the platforms show publicly, in one place. No inflated claims: if a platform does not publish a total, it says n/a." /><div className="mt-6 border border-border bg-card p-5 text-sm leading-6 text-muted-foreground">Views, likes and followers across YouTube (@xylomining), TikTok, Instagram, Reddit and X (@Xylo_Mining), updated from each platform's public numbers. Behind the channels are 16 BTC miners plus 1 TF AI miner: 120.76 TH at 14.91 W/TH, with rewards of $1,017.038 this year and $1,084.365 all time as of 30 December 2026.</div>
         {!data ? (
           <p className="mt-10 border border-border bg-card p-5 text-sm text-muted-foreground" role="status">
             Loading the latest numbers…
