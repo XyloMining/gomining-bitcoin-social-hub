@@ -174,7 +174,7 @@ function Data({ file }: { file: ResultsFile }) {
           <li>The figures leave out what I paid for the miners, the GOMINING tokens I used for maintenance, and any tax.</li>
           <li>{s.missingDays > 0 ? `${s.missingDays} days do not appear in the export. They are most likely days with no earnings, when maintenance was higher than the reward, so nothing was paid out and they add nothing to the totals. ` : ""}A few days show maintenance with no reward (reward protection), and I count that maintenance as recorded.</li>
           <li>The 16 TH miner was a bonus miner that earned only on days I completed activities and bonus tasks, which is why hashrate and rewards swing a lot in late 2025. Bonus miners have since changed to permanent TH paid in GOMINING tokens to new users, and my hashrate has grown by opening GoBoxes.</li>
-          <li>The data starts on {fmtDate(file.from)}. Older months may be added later.</li>
+          <li>The data starts on {fmtDate(file.from)}, the day I joined GoMining.</li>
         </ul>
       </section>
     </>
