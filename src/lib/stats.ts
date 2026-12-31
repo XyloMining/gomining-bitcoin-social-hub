@@ -3,29 +3,54 @@ export type PlatformStats = {
   handle?: string;
   followers: number | null;
   views: number | null;
-  /** null where the platform does not give a public total (YouTube channel likes). */
+  /** null where the platform does not give a public total. */
   likes: number | null;
   videos: number | null;
-  /** Reddit only: account karma (upvotes). Shown on its own row and never added into the likes total. */
+  /** X and Reddit only: posts on the account (manual count, no public API). */
+  posts?: number | null;
+  /** X only: accounts followed. */
+  following?: number | null;
+  /** Reddit only: account karma. Shown in its own section, never added into the likes total. */
   karma?: number | null;
+  postKarma?: number | null;
+  commentKarma?: number | null;
+  /** Reddit only: posts + comments. */
+  contributions?: number | null;
 };
 
-export type StatsFile = { updated: string; platforms: PlatformStats[] };
+export type StatsFile = {
+  updated: string;
+  /** Date the manual X/Reddit counts were taken, when present. */
+  manualAsOf?: string | null;
+  platforms: PlatformStats[];
+};
 
-const num = (v: unknown) => v === null || (typeof v === "number" && Number.isFinite(v) && v >= 0);
+const num = (v: unknown) => v === null || v === undefined || (typeof v === "number" && Number.isFinite(v) && v >= 0);
 
+/** Accepts the current `updated` field and the older `updatedAt` spelling, normalising to `updated`. */
 export function isStatsFile(d: unknown): d is StatsFile {
-  const f = d as StatsFile;
+  const f = d as StatsFile & { updatedAt?: unknown };
+  if (!f || typeof f !== "object") return false;
+  if (typeof f.updated !== "string" && typeof f.updatedAt === "string") f.updated = f.updatedAt;
   return (
-    !!f && typeof f.updated === "string" && Array.isArray(f.platforms) &&
-    f.platforms.every((p) => typeof p?.platform === "string" && num(p.followers) && num(p.views) && num(p.likes) && num(p.videos) && (p.karma === undefined || num(p.karma)))
+    typeof f.updated === "string" &&
+    Array.isArray(f.platforms) &&
+    f.platforms.length > 0 &&
+    f.platforms.every(
+      (p) =>
+        typeof p?.platform === "string" &&
+        num(p.followers) && num(p.views) && num(p.likes) && num(p.videos) &&
+        num(p.posts) && num(p.following) && num(p.karma) &&
+        num(p.postKarma) && num(p.commentKarma) && num(p.contributions),
+    )
   );
 }
 
 /** Sum of a field across platforms, ignoring platforms that have no figure. Null when none has one. */
 export function total(platforms: PlatformStats[], key: "followers" | "views" | "likes"): number | null {
-  const vals = platforms.map((p) => p[key]).filter((v): v is number => v !== null);
+  const vals = platforms.map((p) => p[key]).filter((v): v is number => v != null);
   return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
 }
 
-export const fmtCount = (n: number | null) => (n === null ? "n/a" : n.toLocaleString("en-AU"));
+/** Locale-formatted count, or "n/a" when the platform does not publish it. */
+export const fmtCount = (v: number | null | undefined) => (v == null ? "n/a" : v.toLocaleString("en-AU"));
