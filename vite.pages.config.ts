@@ -10,8 +10,12 @@ export default defineConfig({
   nitro: false,
   tanstackStart: {
     prerender: { enabled: true, crawlLinks: true },
-    // Unlisted page reached only from a video link: nothing links to it, so it is prerendered explicitly (and kept out of the sitemap).
-    pages: [{ path: "/honeygain-vs-gomining-vs-gpu-mining", sitemap: { exclude: true } }],
+    // Unlisted pages: nothing links to them, so they are prerendered explicitly
+    // (and kept out of the sitemap). /analytics is a private GoatCounter signpost.
+    pages: [
+      { path: "/honeygain-vs-gomining-vs-gpu-mining", sitemap: { exclude: true } },
+      { path: "/analytics", sitemap: { exclude: true } },
+    ],
   },
   vite: {
     resolve: {
