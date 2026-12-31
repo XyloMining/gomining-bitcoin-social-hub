@@ -61,7 +61,7 @@ function Results() {
         <p role="note" className="mb-10 border border-gold bg-card p-5 text-sm">
           <strong>These are my own results, not typical ones.</strong> Yours can be lower, and past results do not predict future ones. They come from my own account export, they leave out what I paid for the miners, and none of this is financial advice or a promise of any return.
         </p>
-        {file === null && <p className="text-muted-foreground" aria-live="polite">Loading my results...</p>}
+        <div className="mt-10 border border-border bg-card p-6"><h2 className="text-xl font-semibold">Results summary as of 30 December 2026</h2><p className="mt-3 leading-relaxed">16 BTC miners plus 1 TF AI miner: 120.76 TH at 14.91 W/TH, with a 16.1% discount. Rewards were $2.911 yesterday, $31.155 this month, $1,017.038 this year and $1,084.365 all time, with $43.58 in the wallet. In December, electricity was about $1.814 a day and service about $0.902 a day. From 5 to 24 December, most days were reward protection minimums under 1 cent, only my two 12 W/TH miners earned, and the big 101.86 TH miner at 15 W/TH earned $0.00.</p><p className="mt-3 text-muted-foreground" role="status">The daily chart below is loaded from my exported results data.</p></div>
         {file === "error" && <p className="text-muted-foreground">My results could not be loaded right now. Please try again later.</p>}
         {file && file !== "error" && <Data file={file} />}
         <p className="pt-12 text-sm text-muted-foreground">
