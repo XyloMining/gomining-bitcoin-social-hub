@@ -15,7 +15,7 @@ export type PlatformStats = {
   postKarma?: number | null;
   commentKarma?: number | null;
   /** Reddit only: posts + comments. */
-  contributions?: number | null;
+  contributions?: number | null; comments?: number | null; postScore?: number | null; commentsReceived?: number | null; reposts?: number | null;
 };
 
 export type StatsFile = {
@@ -41,7 +41,7 @@ export function isStatsFile(d: unknown): d is StatsFile {
         typeof p?.platform === "string" &&
         num(p.followers) && num(p.views) && num(p.likes) && num(p.videos) &&
         num(p.posts) && num(p.following) && num(p.karma) &&
-        num(p.postKarma) && num(p.commentKarma) && num(p.contributions),
+        num(p.postKarma) && num(p.commentKarma) && num(p.contributions) && num(p.comments) && num(p.postScore) && num(p.commentsReceived) && num(p.reposts),
     )
   );
 }
