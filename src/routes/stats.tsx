@@ -55,10 +55,10 @@ function SocialCard({ p }: { p: PlatformStats }) {
             <StatRow k="Karma" v={fmtCount(p.karma)} />
             <StatRow k="Post karma" v={fmtCount(p.postKarma)} />
             <StatRow k="Comment karma" v={fmtCount(p.commentKarma)} />
-            <StatRow k="Contributions (posts + comments)" v={fmtCount(p.contributions)} />
+            <StatRow k="Comments made" v={fmtCount(p.comments)} /><StatRow k="Contributions (posts + comments)" v={fmtCount(p.contributions)} /><StatRow k="Total post score" v={fmtCount(p.postScore)} /><StatRow k="Comments received on posts" v={fmtCount(p.commentsReceived)} />
           </>
         ) : (
-          <StatRow k="Following" v={fmtCount(p.following)} />
+          <><StatRow k="Following" v={fmtCount(p.following)} /><StatRow k="Reposts received" v={fmtCount(p.reposts)} /></>
         )}
       </dl>
     </article>
@@ -71,15 +71,15 @@ const FALLBACK: StatsFile = {
   manualAsOf: "2026-12-31",
   platforms: [
     { platform: "YouTube", handle: "@xylomining", followers: 2, views: 564, likes: 3, videos: 38 },
-    { platform: "TikTok", handle: "@xylo_mining", followers: 3, views: 9211, likes: 103, videos: 80 },
+    { platform: "TikTok", handle: "@xylo_mining", followers: 8, views: 9211, likes: 103, videos: 80 },
     { platform: "Instagram", handle: "@xylo_mining", followers: 4, views: 1990, likes: 4, videos: 80 },
     {
       platform: "Reddit", handle: "u/xylo_mining", followers: 13, views: null, likes: null, videos: null,
-      posts: 69, karma: 2929, postKarma: 2644, commentKarma: 285, contributions: 395,
+      posts: 69, karma: 2929, postKarma: 2644, commentKarma: 285, contributions: 395, comments: 326, postScore: 4429, commentsReceived: 560,
     },
     {
       platform: "X", handle: "@Xylo_Mining", followers: 171, views: null, likes: null, videos: null,
-      posts: 640, following: 377,
+      posts: 640, following: 377, reposts: 15,
     },
   ],
 };
