@@ -47,7 +47,7 @@ function Stats() {
       <Header />
       <main className="mx-auto max-w-6xl px-5 pb-16 pt-16">
         <SectionTitle eyebrow="Channel stats" title="Views, likes and followers" />
-        {file === null && <p className="text-muted-foreground" aria-live="polite">Loading stats...</p>}
+        <div className="border border-border bg-card p-6"><h2 className="text-xl font-semibold">Xylo Mining channel stats</h2><p className="mt-3 leading-relaxed">Views, likes and followers across YouTube (@xylomining), TikTok, Instagram, Reddit and X (@Xylo_Mining), updated from each platform's public numbers. Behind the channels are 16 BTC miners plus 1 TF AI miner: 120.76 TH at 14.91 W/TH, with rewards of $1,017.038 this year and $1,084.365 all time as of 30 December 2026.</p></div>{file === null && <p className="mt-6 text-muted-foreground" aria-live="polite">Loading the latest channel stats...</p>}
         {file === "error" && <p className="text-muted-foreground">Stats could not be loaded right now. Please try again later.</p>}
         {file && file !== "error" && <Data file={file} />}
       </main>
